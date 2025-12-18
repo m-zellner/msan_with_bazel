@@ -1,0 +1,42 @@
+{
+    "name": "Dev Container",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.shell.linux": "/bin/bash",
+                "editor.tabSize": 4,
+                "terminal.integrated.fontFamily": "MesloLGM Nerd Font",
+                "terminal.integrated.fontLigatures.enabled": true,
+                "terminal.integrated.defaultProfile.linux": "zsh",
+                "terminal.integrated.profiles.linux": {
+                    "zsh": {
+                        "path": "/bin/zsh",
+                        "icon": "terminal-ubuntu"
+                    }
+                },
+                "bazel.enableCodeLens": true
+            },
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-python.python",
+                "BazelBuild.vscode-bazel"
+            ]
+        }
+        
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils": {
+            "installZsh": true,
+            "installOhMyZsh": true,
+            "installOhMyZshConfig": true,
+            "configureZshAsDefaultShell": true
+        },
+        "ghcr.io/schlich/devcontainer-features/powerlevel10k:1": {}
+    },
+    "remoteUser": "ubuntu",
+    "postCreateCommand": "sed -i '/^ZSH_THEME/c\\ZSH_THEME=\"agnoster\"' ~/.zshrc && echo 'Container setup complete!'",
+    "workspaceFolder": "/workspaces/msan_dev"
+}
