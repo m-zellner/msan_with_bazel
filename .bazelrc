@@ -1,0 +1,13 @@
+build --verbose_failures
+build --features=default_flags
+test --test_output=all
+test --cache_test_results=no
+
+build:msan --strip=never
+build:msan --copt=-O0
+build:msan --features=-default_flags
+build:msan --features=memory_sanitizer
+
+build:msan --action_env=MSAN_OPTIONS=halt_on_error=0
+
+run:valgrind --run_under="valgrind --track-origins=yes"
